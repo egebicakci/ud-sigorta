@@ -57,7 +57,7 @@ function App() {
   }, [menuOpen, activeProduct]);
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-[linear-gradient(180deg,#eff7fc_0%,#ffffff_28%,#f4f8fc_100%)] pb-24 text-slate-800 md:pb-0">
+    <div className="min-h-screen overflow-x-hidden bg-[linear-gradient(180deg,#eff7fc_0%,#ffffff_28%,#f4f8fc_100%)] text-slate-800">
       {topBarOpen ? <TopBar onClose={() => setTopBarOpen(false)} /> : null}
       <Header menuOpen={menuOpen} setMenuOpen={setMenuOpen} />
       <main>
@@ -71,7 +71,6 @@ function App() {
         <Instagram />
       </main>
       <Footer />
-      <MobileStickyActions />
       <ProductModal product={activeProduct} onClose={() => setActiveProduct(null)} />
     </div>
   );
@@ -748,27 +747,6 @@ function Instagram() {
         </a>
       </div>
     </section>
-  );
-}
-
-function MobileStickyActions() {
-  return (
-    <div className="mobile-safe-bottom fixed inset-x-0 bottom-0 z-40 border-t border-slate-200/80 bg-white/95 px-4 py-3 shadow-[0_-14px_30px_rgba(15,23,42,0.08)] backdrop-blur md:hidden">
-      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-3">
-        <a
-          href={contact.whatsappUrl}
-          className="inline-flex min-h-12 items-center justify-center rounded-full border border-brand-primary/15 bg-brand-soft px-4 text-sm font-semibold text-brand-primary"
-        >
-          WhatsApp
-        </a>
-        <a
-          href="#iletisim"
-          className="inline-flex min-h-12 items-center justify-center rounded-full bg-brand-primary px-4 text-sm font-semibold text-white shadow-lg shadow-brand-primary/20"
-        >
-          Teklif Al
-        </a>
-      </div>
-    </div>
   );
 }
 

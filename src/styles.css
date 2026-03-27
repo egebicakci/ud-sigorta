@@ -1,0 +1,130 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --color-brand-primary: #122a70;
+  --color-brand-secondary: #3997cd;
+  --color-brand-soft: #dff1fb;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+section[id] {
+  scroll-margin-top: 10rem;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  font-family: "Manrope", sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+@keyframes agency-marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.agency-marquee {
+  animation: agency-marquee 26s linear infinite;
+  will-change: transform;
+}
+
+.agency-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes top-ticker {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.top-ticker {
+  animation: top-ticker 34s linear infinite;
+  will-change: transform;
+}
+
+.ticker-fade::before,
+.ticker-fade::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  z-index: 1;
+  height: 100%;
+  width: 3.5rem;
+  pointer-events: none;
+}
+
+.ticker-fade::before {
+  left: 0;
+  background: linear-gradient(90deg, #122a70 0%, rgba(18, 42, 112, 0) 100%);
+}
+
+.ticker-fade::after {
+  right: 0;
+  background: linear-gradient(270deg, #122a70 0%, rgba(18, 42, 112, 0) 100%);
+}
+
+@keyframes form-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  20% {
+    transform: translateX(-8px);
+  }
+
+  40% {
+    transform: translateX(7px);
+  }
+
+  60% {
+    transform: translateX(-5px);
+  }
+
+  80% {
+    transform: translateX(4px);
+  }
+}
+
+.form-shake {
+  animation: form-shake 0.42s ease;
+}
+
+@keyframes success-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+
+  60% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.success-pop {
+  animation: success-pop 0.5s ease-out;
+}

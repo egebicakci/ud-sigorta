@@ -48,8 +48,16 @@ function App() {
   const [topBarOpen, setTopBarOpen] = useState(true);
   const [activeProduct, setActiveProduct] = useState(null);
 
+  useEffect(() => {
+    document.body.style.overflow = menuOpen || activeProduct ? "hidden" : "";
+
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [menuOpen, activeProduct]);
+
   return (
-    <div className="min-h-screen bg-[linear-gradient(180deg,#eff7fc_0%,#ffffff_28%,#f4f8fc_100%)] text-slate-800">
+    <div className="min-h-screen overflow-x-hidden bg-[linear-gradient(180deg,#eff7fc_0%,#ffffff_28%,#f4f8fc_100%)] pb-24 text-slate-800 md:pb-0">
       {topBarOpen ? <TopBar onClose={() => setTopBarOpen(false)} /> : null}
       <Header menuOpen={menuOpen} setMenuOpen={setMenuOpen} />
       <main>
@@ -63,6 +71,7 @@ function App() {
         <Instagram />
       </main>
       <Footer />
+      <MobileStickyActions />
       <ProductModal product={activeProduct} onClose={() => setActiveProduct(null)} />
     </div>
   );
@@ -108,10 +117,10 @@ function TopBar({ onClose }) {
 function Header({ menuOpen, setMenuOpen }) {
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-xl">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-5 sm:px-6 lg:px-8">
-        <a href="#anasayfa" className="flex items-center gap-4">
-          <div className="flex h-16 w-16 items-center justify-center overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-md">
-            <img src={brandAssets.logo} alt="Ulaş Doruk Sigorta logosu" className="h-12 w-12 object-contain" />
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-4 sm:px-6 lg:px-8 lg:py-5">
+        <a href="#anasayfa" className="flex min-w-0 items-center gap-3 sm:gap-4">
+          <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-md sm:h-16 sm:w-16">
+            <img src={brandAssets.logo} alt="Ulaş Doruk Sigorta logosu" className="h-10 w-10 object-contain sm:h-12 sm:w-12" />
           </div>
           <div>
             <div className="text-lg font-semibold text-slate-950">Ulaş Doruk Sigorta</div>
@@ -139,7 +148,7 @@ function Header({ menuOpen, setMenuOpen }) {
 
         <button
           type="button"
-          className="inline-flex rounded-full border border-slate-200 p-3 text-slate-700 lg:hidden"
+          className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-slate-200 text-slate-700 lg:hidden"
           onClick={() => setMenuOpen((open) => !open)}
           aria-label="Menüyü aç"
         >
@@ -148,10 +157,10 @@ function Header({ menuOpen, setMenuOpen }) {
       </div>
 
       {menuOpen ? (
-        <div className="border-t border-slate-200 bg-white px-4 py-4 lg:hidden">
-          <div className="flex flex-col gap-4">
+        <div className="border-t border-slate-200 bg-white/95 px-4 py-4 shadow-[0_20px_45px_rgba(15,23,42,0.10)] backdrop-blur lg:hidden">
+          <div className="flex flex-col gap-3">
             {navLinks.map((item) => (
-              <a key={item.label} href={item.href} className="text-sm font-medium text-slate-700" onClick={() => setMenuOpen(false)}>
+              <a key={item.label} href={item.href} className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-4 text-base font-medium text-slate-700 transition hover:border-brand-secondary hover:text-brand-primary" onClick={() => setMenuOpen(false)}>
                 {item.label}
               </a>
             ))}
@@ -169,15 +178,15 @@ function Hero() {
   return (
     <section id="anasayfa" className="relative overflow-hidden">
       <div className="absolute inset-x-0 top-0 -z-10 h-[34rem] bg-[radial-gradient(circle_at_top_left,_rgba(57,151,205,0.18),_transparent_40%),radial-gradient(circle_at_top_right,_rgba(18,42,112,0.14),_transparent_32%)]" />
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1.15fr_0.85fr] lg:px-8 lg:py-24">
+      <div className="mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:px-6 sm:py-14 lg:grid-cols-[1.15fr_0.85fr] lg:px-8 lg:py-24">
         <div className="max-w-3xl">
-          <span className="inline-flex rounded-full border border-brand-secondary/20 bg-white px-4 py-2 text-xs font-semibold uppercase tracking-[0.28em] text-brand-secondary shadow-sm">
+          <span className="inline-flex max-w-full rounded-full border border-brand-secondary/20 bg-white px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.24em] text-brand-secondary shadow-sm sm:text-xs sm:tracking-[0.28em]">
             Bireysel ve Kurumsal Sigorta Çözümleri
           </span>
-          <h1 className="mt-6 text-4xl font-semibold tracking-tight text-slate-950 sm:text-5xl lg:text-6xl">
+          <h1 className="mt-6 text-3xl font-semibold tracking-tight text-slate-950 sm:text-5xl lg:text-6xl">
             İhtiyacınıza Uygun Sigortayı Birlikte Seçelim.
           </h1>
-          <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-600">
+          <p className="mt-6 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">
             Araçtan sağlığa, konuttan işyerine kadar tüm ihtiyaçlarınızı analiz ediyor, size en uygun çözümleri hızlı ve net şekilde sunuyoruz.
           </p>
 
@@ -197,12 +206,12 @@ function Hero() {
             </a>
           </div>
 
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-8 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
             {quickLinks.map((item) => (
               <a
                 key={item.title}
                 href={item.href}
-                className="rounded-full border border-slate-200 bg-white/80 px-4 py-2 text-sm font-medium text-slate-700 shadow-sm transition hover:border-brand-secondary hover:text-brand-primary"
+                className="inline-flex min-h-11 items-center justify-center rounded-full border border-slate-200 bg-white/80 px-4 py-2 text-center text-sm font-medium text-slate-700 shadow-sm transition hover:border-brand-secondary hover:text-brand-primary"
               >
                 {item.title}
               </a>
@@ -210,13 +219,13 @@ function Hero() {
           </div>
         </div>
 
-        <div className="relative">
-          <div className="rounded-[2rem] border border-white/70 bg-white p-6 shadow-[0_30px_80px_rgba(18,42,112,0.14)]">
-            <div className="rounded-[1.75rem] bg-[linear-gradient(160deg,#122a70_0%,#163687_48%,#3997cd_100%)] p-6 text-white">
+        <div className="relative order-first lg:order-none">
+          <div className="rounded-[2rem] border border-white/70 bg-white p-4 shadow-[0_30px_80px_rgba(18,42,112,0.14)] sm:p-6">
+            <div className="rounded-[1.75rem] bg-[linear-gradient(160deg,#122a70_0%,#163687_48%,#3997cd_100%)] p-5 text-white sm:p-6">
               <p className="text-sm font-medium text-white/72">Güven, erişilebilirlik ve netlik</p>
               <div className="mt-8 grid gap-4 sm:grid-cols-2">
                 {stats.map((item) => (
-                  <div key={item.label} className="rounded-2xl border border-white/15 bg-white/8 p-4 backdrop-blur">
+                  <div key={item.label} className="rounded-2xl border border-white/15 bg-white/8 p-4 backdrop-blur min-h-[112px]">
                     <div className="text-3xl font-semibold">{item.value}</div>
                     <div className="mt-2 text-sm leading-6 text-white/75">{item.label}</div>
                   </div>
@@ -245,7 +254,7 @@ function Hero() {
 
 function Services() {
   return (
-    <section id="hizmetler" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+    <section id="hizmetler" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
       <SectionHeading
         eyebrow="Hizmetler"
         title="İhtiyacınıza uygun sigorta çözümlerini kolayca bulun."
@@ -256,7 +265,7 @@ function Services() {
         {serviceGroups.map((group) => (
           <article
             key={group.title}
-            className="relative overflow-hidden rounded-[2rem] border border-slate-200 bg-white p-8 shadow-[0_25px_60px_rgba(15,23,42,0.06)]"
+            className="relative overflow-hidden rounded-[2rem] border border-slate-200 bg-white p-6 shadow-[0_25px_60px_rgba(15,23,42,0.06)] sm:p-8"
           >
             <div className="absolute right-0 top-0 h-32 w-32 rounded-full bg-brand-soft/30 blur-3xl" />
             <h3 className="text-2xl font-semibold text-slate-950">{group.title}</h3>
@@ -266,7 +275,7 @@ function Services() {
                 <a
                   key={item}
                   href="#urunler"
-                  className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-medium text-slate-700 transition hover:border-brand-secondary hover:text-brand-primary"
+                  className="inline-flex min-h-12 items-center rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-medium text-slate-700 transition hover:border-brand-secondary hover:text-brand-primary"
                 >
                   {item}
                 </a>
@@ -294,7 +303,7 @@ function QuickAccess() {
             <a
               key={action.title}
               href={action.href}
-              className="group rounded-[1.75rem] border border-white/12 bg-white/8 p-6 transition hover:-translate-y-1 hover:bg-white/12"
+              className="group rounded-[1.75rem] border border-white/12 bg-white/8 p-5 transition hover:-translate-y-1 hover:bg-white/12 sm:p-6"
             >
               <div className="flex items-center justify-between gap-4">
                 <h3 className="text-lg font-semibold">{action.title}</h3>
@@ -346,7 +355,7 @@ function AgencySection() {
 
 function Products({ onSelectProduct }) {
   return (
-    <section id="urunler" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+    <section id="urunler" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
       <SectionHeading
         eyebrow="Öne Çıkan Ürünler"
         title="İhtiyacınıza uygun sigorta çözümlerini keşfedin."
@@ -359,7 +368,7 @@ function Products({ onSelectProduct }) {
             key={product.title}
             id={`urun-${slugify(product.title)}`}
             onClick={() => onSelectProduct(product)}
-            className="group w-full rounded-[1.75rem] border border-slate-200 bg-white p-6 text-left shadow-sm transition hover:-translate-y-1 hover:border-brand-secondary hover:shadow-[0_20px_40px_rgba(57,151,205,0.12)]"
+            className="group w-full rounded-[1.75rem] border border-slate-200 bg-white p-5 text-left shadow-sm transition hover:-translate-y-1 hover:border-brand-secondary hover:shadow-[0_20px_40px_rgba(57,151,205,0.12)] sm:p-6"
           >
             <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-soft text-sm font-semibold text-brand-primary">
               {String(index + 1).padStart(2, "0")}
@@ -487,9 +496,9 @@ function ProductModal({ product, onClose }) {
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/65 p-4 backdrop-blur-sm" onClick={onClose}>
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/65 p-3 backdrop-blur-sm sm:items-center sm:p-4" onClick={onClose}>
       <div
-        className="relative w-full max-w-2xl rounded-[2rem] bg-white p-6 shadow-[0_30px_80px_rgba(15,23,42,0.25)] sm:p-8"
+        className="relative w-full max-w-2xl rounded-[1.75rem] bg-white p-5 shadow-[0_30px_80px_rgba(15,23,42,0.25)] max-h-[92vh] overflow-y-auto sm:rounded-[2rem] sm:p-8"
         onClick={(event) => event.stopPropagation()}
       >
         <button
@@ -511,7 +520,7 @@ function ProductModal({ product, onClose }) {
           </p>
         </div>
 
-        <form className="mt-8 grid gap-4 sm:grid-cols-2" onSubmit={handleSubmit}>
+        <form className="mt-8 grid gap-4 sm:grid-cols-2" onSubmit={handleSubmit} noValidate>
           <label className="grid gap-2 text-sm font-medium text-slate-700">
             Ad Soyad
             <input
@@ -521,31 +530,31 @@ function ProductModal({ product, onClose }) {
               value={formData.name}
               onChange={(event) => setFormData((current) => ({ ...current, name: event.target.value }))}
               required
-              className="rounded-2xl border border-slate-200 px-4 py-3 text-sm outline-none transition focus:border-brand-secondary"
+              className="min-h-12 rounded-2xl border border-slate-200 px-4 py-3 text-base outline-none transition focus:border-brand-secondary"
             />
           </label>
           <label className="grid gap-2 text-sm font-medium text-slate-700">
             Telefon
             <input
-              type="tel"
+              type="tel" inputMode="tel" autoComplete="tel"
               name="phone"
               placeholder="05xx xxx xx xx"
               value={formData.phone}
               onChange={(event) => setFormData((current) => ({ ...current, phone: event.target.value }))}
               required
-              className="rounded-2xl border border-slate-200 px-4 py-3 text-sm outline-none transition focus:border-brand-secondary"
+              className="min-h-12 rounded-2xl border border-slate-200 px-4 py-3 text-base outline-none transition focus:border-brand-secondary"
             />
           </label>
           <label className="grid gap-2 text-sm font-medium text-slate-700 sm:col-span-2">
             E-posta
             <input
-              type="email"
+              type="email" inputMode="email" autoComplete="email"
               name="email"
               placeholder="ornek@mail.com"
               value={formData.email}
               onChange={(event) => setFormData((current) => ({ ...current, email: event.target.value }))}
               required
-              className="rounded-2xl border border-slate-200 px-4 py-3 text-sm outline-none transition focus:border-brand-secondary"
+              className="min-h-12 rounded-2xl border border-slate-200 px-4 py-3 text-base outline-none transition focus:border-brand-secondary"
             />
           </label>
           <label className="grid gap-2 text-sm font-medium text-slate-700 sm:col-span-2">
@@ -554,7 +563,7 @@ function ProductModal({ product, onClose }) {
               type="text"
               value={getProductDisplayName(product.title)}
               readOnly
-              className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-600 outline-none"
+              className="min-h-12 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-base text-slate-600 outline-none"
             />
           </label>
           <label className="grid gap-2 text-sm font-medium text-slate-700 sm:col-span-2">
@@ -565,7 +574,7 @@ function ProductModal({ product, onClose }) {
               placeholder="İhtiyacınızı kısaca yazabilirsiniz"
               value={formData.message}
               onChange={(event) => setFormData((current) => ({ ...current, message: event.target.value }))}
-              className="rounded-2xl border border-slate-200 px-4 py-3 text-sm outline-none transition focus:border-brand-secondary"
+              className="min-h-12 rounded-2xl border border-slate-200 px-4 py-3 text-base outline-none transition focus:border-brand-secondary"
             />
           </label>
           {status === "success" ? (
@@ -582,7 +591,7 @@ function ProductModal({ product, onClose }) {
             <button
               type="submit"
               disabled={status === "submitting"}
-              className="inline-flex items-center justify-center rounded-full bg-brand-primary px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand-secondary disabled:cursor-not-allowed disabled:opacity-70"
+              className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-brand-primary px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand-secondary disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
             >
               {status === "submitting" ? "Gönderiliyor..." : "Formu Gönder"}
             </button>
@@ -595,7 +604,7 @@ function ProductModal({ product, onClose }) {
 
 function WhyUs() {
   return (
-    <section id="neden-biz" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+    <section id="neden-biz" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
       <div className="grid gap-10 lg:grid-cols-[0.95fr_1.05fr]">
         <div className="rounded-[2rem] bg-[linear-gradient(155deg,#122a70_0%,#1d448f_45%,#3997cd_100%)] p-8 text-white shadow-[0_35px_80px_rgba(18,42,112,0.22)]">
           <p className="text-sm font-semibold uppercase tracking-[0.24em] text-white/72">Neden Biz</p>
@@ -658,7 +667,7 @@ function InfoRow({ label, value }) {
 
 function Instagram() {
   return (
-    <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+    <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
       <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
         <div>
           <SectionHeading
@@ -742,6 +751,27 @@ function Instagram() {
   );
 }
 
+function MobileStickyActions() {
+  return (
+    <div className="mobile-safe-bottom fixed inset-x-0 bottom-0 z-40 border-t border-slate-200/80 bg-white/95 px-4 py-3 shadow-[0_-14px_30px_rgba(15,23,42,0.08)] backdrop-blur md:hidden">
+      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-3">
+        <a
+          href={contact.whatsappUrl}
+          className="inline-flex min-h-12 items-center justify-center rounded-full border border-brand-primary/15 bg-brand-soft px-4 text-sm font-semibold text-brand-primary"
+        >
+          WhatsApp
+        </a>
+        <a
+          href="#iletisim"
+          className="inline-flex min-h-12 items-center justify-center rounded-full bg-brand-primary px-4 text-sm font-semibold text-white shadow-lg shadow-brand-primary/20"
+        >
+          Teklif Al
+        </a>
+      </div>
+    </div>
+  );
+}
+
 function Footer() {
   return (
     <footer id="iletisim" className="bg-slate-950 text-slate-200">
@@ -814,3 +844,4 @@ function FooterCard({ title, value, href }) {
 }
 
 export default App;
+

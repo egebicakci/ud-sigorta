@@ -9,6 +9,8 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
 }
 
 section[id] {
@@ -18,12 +20,18 @@ section[id] {
 body {
   margin: 0;
   min-width: 320px;
+  overflow-x: hidden;
   font-family: "Manrope", sans-serif;
 }
 
 a {
   color: inherit;
   text-decoration: none;
+}
+
+img,
+iframe {
+  max-width: 100%;
 }
 
 @keyframes agency-marquee {
@@ -127,4 +135,22 @@ a {
 
 .success-pop {
   animation: success-pop 0.5s ease-out;
+}
+
+.mobile-safe-bottom {
+  padding-bottom: calc(0.75rem + env(safe-area-inset-bottom));
+}
+
+@media (max-width: 767px) {
+  section[id] {
+    scroll-margin-top: 8rem;
+  }
+
+  .agency-marquee {
+    animation-duration: 22s;
+  }
+
+  .top-ticker {
+    animation-duration: 30s;
+  }
 }
